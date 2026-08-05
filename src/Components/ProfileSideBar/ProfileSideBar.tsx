@@ -30,7 +30,7 @@ const ProfileSideBar: React.FC = () => {
         <img
           src={photo}
           alt=" "
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover scale-105 -translate-x-0"
         />
       </div>
 

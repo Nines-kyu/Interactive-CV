@@ -8,6 +8,7 @@ const Navigation: React.FC = () => {
   const buttons = [
     { label: 'About', href: '/about' },
     { label: 'Tools & Technologies', href: '/techandtools' },
+    { label: 'NetSuite', href: '/netsuite' },
     { label: 'Projects', href: '/projects' },
     { label: 'Location', href: '/location' },
     { label: 'Contact', href: '/contactme' }
