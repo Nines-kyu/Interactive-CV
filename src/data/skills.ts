@@ -5,6 +5,8 @@ export const toolsAndTechnologies: SkillGroups = {
   'Backend Development': ['Python (Flask, FastAPI)', 'Ruby on Rails', 'Node.js (basic)'],
   Databases: ['PostgreSQL', 'Informix', 'SQLite', 'MSSQL', 'MySQL', 'Firebase'],
   'Programming Languages': ['Python', 'C++', 'Java', 'C#', 'JavaScript / TypeScript'],
+  'Desktop & Packaging': ['PySide6', 'asyncio', 'Nuitka', 'Inno Setup'],
+  'Browser Extensions': ['Manifest V3', 'Native messaging'],
   'Version Control': ['Git', 'GitHub'],
   'Other Skills': ['Agile Project Management', 'Rapid Application Development (RAD)', 'Technical Troubleshooting'],
 };

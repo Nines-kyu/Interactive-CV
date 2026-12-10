@@ -1,5 +1,13 @@
 import interactiveCV from '../assets/interactiveCV.png';
 import ninesRecords from '../assets/ninesRecords.png';
+import type { IconType } from 'react-icons';
+import { FaKey, FaCloudDownloadAlt, FaFileArchive, FaPuzzlePiece, FaSyncAlt } from 'react-icons/fa';
+
+export interface ProjectFeature {
+  label: string;
+  description: string;
+  Icon: IconType;
+}
 
 export interface Project {
   title: string;
@@ -8,10 +16,49 @@ export interface Project {
   image?: string;
   liveUrl?: string;
   githubUrl?: string;
+  /** Public releases / download page. Rendered as "Download / Releases", never as source code. */
+  releasesUrl?: string;
   tags?: string[];
+  /** Featured projects span the full grid width at the top of the page. */
+  featured?: boolean;
+  features?: ProjectFeature[];
 }
 
 export const projects: Project[] = [
+  {
+    title: 'Nivora',
+    description: 'A Windows download manager with browser integration.',
+    releasesUrl: 'https://github.com/Nines-kyu/nivora-releases',
+    featured: true,
+    tags: ['Python 3.13', 'PySide6', 'asyncio', 'httpx', 'SQLite', 'Nuitka', 'Inno Setup'],
+    features: [
+      {
+        label: 'Saved site logins',
+        description: "Save a site's login once and Nivora uses it for that site's links. Logins are stored encrypted on the PC.",
+        Icon: FaKey,
+      },
+      {
+        label: 'Cloud share links',
+        description: 'Paste a public Google Drive, Dropbox, OneDrive, MediaFire, Pixeldrain or MEGA link and it downloads like any other file.',
+        Icon: FaCloudDownloadAlt,
+      },
+      {
+        label: 'Auto-extract',
+        description: 'Finished packages are extracted automatically: ZIP, 7z, RAR and multi-part archives.',
+        Icon: FaFileArchive,
+      },
+      {
+        label: 'Browser integration',
+        description: 'Nivora Connect, a Manifest V3 extension for Chrome, Edge and Firefox (as a signed add-on), sends browser downloads to Nivora through native messaging.',
+        Icon: FaPuzzlePiece,
+      },
+      {
+        label: 'Signed auto-updates',
+        description: 'The installed app updates from a signed feed. Nivora checks the signature and the SHA-256 before installing, and asks first.',
+        Icon: FaSyncAlt,
+      },
+    ],
+  },
   {
     title: 'Interactive CV',
     description:
