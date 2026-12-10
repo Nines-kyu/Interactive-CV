@@ -1,7 +1,9 @@
 import photo from '../../assets/Navi_Rosca_formal.jpg';
 import { MdEmail, MdLocationOn, MdWork, MdSchool } from 'react-icons/md';
 import { profile, education, socialLinks, techStack } from '../../data/profile';
+import { FaCertificate } from 'react-icons/fa';
 import { experience } from '../../data/experience';
+import { certifications } from '../../data/certifications';
 
 const ProfileSideBar: React.FC = () => {
   return (
@@ -60,6 +62,27 @@ const ProfileSideBar: React.FC = () => {
           </div>
         ))}
       </div>
+
+      {certifications.length > 0 && (
+        <>
+          <hr className="my-3 w-full border-gray-700/40" />
+
+          {/* Certifications */}
+          <div className="w-full text-left text-xs sm:text-sm text-softWhite">
+            <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray flex items-center gap-2 mb-1">
+              <FaCertificate className="text-myOrange" /> Certifications
+            </h3>
+            <ul>
+              {certifications.map((cert) => (
+                <li key={cert.name} className="mb-2 last:mb-0">
+                  <p className="pl-1">{cert.name}</p>
+                  {cert.date && <p className="text-[10px] sm:text-xs pl-1 text-[#7A7A7A]">{cert.date}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
 
       <hr className="my-3 w-full border-gray-700/40" />
 

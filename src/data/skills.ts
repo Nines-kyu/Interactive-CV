@@ -22,4 +22,5 @@ export const netSuiteSkills: SkillGroups = {
   Templating: ['Advanced PDF/HTML Templates (FreeMarker)'],
   Tooling: ['SDF / SuiteCloud CLI'],
   Integrations: ['N/llm Module'],
+  Functional: ['Data imports (CSV Import)'],
 };

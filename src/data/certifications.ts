@@ -5,4 +5,7 @@ export interface Certification {
   date?: string;
 }
 
-export const certifications: Certification[] = [];
+export const certifications: Certification[] = [
+  { name: 'NetSuite Certified SuiteFoundation Associate', issuer: 'Oracle NetSuite', date: 'Nov 2026' },
+  { name: 'NetSuite Certified AI Foundations Associate', issuer: 'Oracle NetSuite', date: 'Dec 2025' },
+];
