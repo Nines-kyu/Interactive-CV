@@ -25,13 +25,8 @@ const About: React.FC = () => {
 
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start">
         <div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-warmAmber mb-4">Work Experience</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold text-warmAmber mb-4">Experience</h2>
           <div className="space-y-4">
-            <TimelineEntry
-              title={education.degree}
-              dates={`Graduated ${education.graduated}`}
-              items={education.details}
-            />
             {experience.map((job) => (
               <TimelineEntry
                 key={`${job.role}-${job.start}`}
@@ -41,6 +36,13 @@ const About: React.FC = () => {
               />
             ))}
           </div>
+
+          <h2 className="text-xl sm:text-2xl font-semibold text-warmAmber mt-8 mb-4">Education</h2>
+          <TimelineEntry
+            title={education.degree}
+            dates={`Graduated ${education.graduated}`}
+            items={education.details}
+          />
         </div>
 
         <div className="flex flex-col h-full space-y-6 sm:space-y-8">

@@ -11,11 +11,27 @@ export interface Experience {
 // Most recent first. Read by both the sidebar and the About page.
 export const experience: Experience[] = [
   {
-    role: 'Technical Consultant',
-    company: 'CloudTech ERP',
-    start: 'Nov 2025',
+    role: 'Technical Consultant II',
+    company: 'CloudTech',
+    start: 'Nov 2026',
     end: 'Present',
-    highlights: [],
+    location: 'Hybrid · Makati',
+    highlights: [
+      'Techno-functional NetSuite consultant, covering both scripting and functional work',
+      'SuiteScript 2.1 development: User Event, Client, Map/Reduce, Suitelet and Scheduled scripts',
+      'Advanced PDF/HTML templates with FreeMarker',
+      'SDF and SuiteCloud CLI',
+      'Functional work such as data imports (CSV Import)',
+    ],
+  },
+  {
+    role: 'Technical Consultant',
+    company: 'CloudTech',
+    start: 'Nov 2025',
+    end: 'Nov 2026',
+    highlights: [
+      'Techno-functional NetSuite consultant: SuiteScript 2.1 development, Advanced PDF/FreeMarker templates, SDF/SuiteCloud CLI, and data imports (CSV Import)',
+    ],
   },
   {
     role: 'IT Staff',

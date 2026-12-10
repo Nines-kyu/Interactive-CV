@@ -35,16 +35,21 @@ export interface Education {
 export const profile = {
   name: 'Navi Rosca',
   nickname: 'Navi',
-  title: 'Full-Stack Developer',
+  title: 'Technical Consultant II · NetSuite',
   email: 'icprosca@gmail.com',
   location: 'Philippines',
 };
 
+export const home = {
+  summary:
+    'I work at CloudTech as a techno-functional NetSuite consultant: I write SuiteScript and handle functional work such as data imports. In my own time I build personal projects.',
+};
+
 export const about = {
   intro:
-    'A passionate developer exploring web and software projects. I enjoy building full-stack applications and continuously learning new technologies to improve my craft.',
+    "I'm a Technical Consultant II at CloudTech, working as a techno-functional NetSuite consultant. I write SuiteScript and also handle functional work such as data imports. Outside work, I build personal projects, from web apps to a Windows download manager.",
   vision:
-    'My goal is to transition fully into software development, focusing on creating efficient, scalable, and user-friendly applications. I want to contribute to impactful projects that solve real-world problems.',
+    'I want to keep growing on both sides of NetSuite, the technical and the functional, and keep building personal projects that teach me new tools.',
   coreValues: ['Continuous Learning', 'Building Efficient Solutions', 'Team Collaboration', 'User-Centered Design'],
   hobbies: [
     'Learn new concepts and reinvent my approach to development',
