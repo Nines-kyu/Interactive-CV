@@ -42,7 +42,7 @@ export const profile = {
 
 export const home = {
   summary:
-    'I work at CloudTech as a techno-functional NetSuite consultant: I write SuiteScript and handle functional work such as data imports. In my own time I build personal projects.',
+    "I'm a techno-functional NetSuite consultant: I write SuiteScript and handle functional work such as data imports. In my own time I build personal projects.",
 };
 
 export const about = {

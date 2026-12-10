@@ -30,12 +30,14 @@ export const experience: Experience[] = [
     start: 'Nov 2025',
     end: 'Nov 2026',
     highlights: [
-      'Techno-functional NetSuite consultant: SuiteScript 2.1 development, Advanced PDF/FreeMarker templates, SDF/SuiteCloud CLI, and data imports (CSV Import)',
+      'SuiteScript 2.1 development: User Event, Client, Map/Reduce, Suitelet and Scheduled scripts',
+      'Advanced PDF/HTML templates with FreeMarker',
+      'SDF and SuiteCloud CLI',
     ],
   },
   {
     role: 'IT Staff',
-    company: 'Mendoza Tugano & Co, CPAS.',
+    company: 'Mendoza Tugano & Co., CPAs',
     start: 'June 2024',
     end: 'Aug 2025',
     highlights: [
