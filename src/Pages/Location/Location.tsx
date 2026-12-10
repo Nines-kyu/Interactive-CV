@@ -28,12 +28,12 @@ const Location: React.FC = () => {
           />
           <Marker position={valenzuelaCoords}>
             <Popup>
-              Valenzuela City, Metro Manila <br /> 📍 My home city.
+              Valenzuela City, Metro Manila <br /> <span aria-hidden="true">📍</span> My home city.
             </Popup>
           </Marker>
         </MapContainer>
       </div>
-      <h2 className="text-2xl font-bold mt-4 mb-4 text-softWhite">📍 My Location</h2>
+      <h2 className="text-2xl font-bold mt-4 mb-4 text-softWhite"><span aria-hidden="true">📍</span> My Location</h2>
       <p className="text-steelGray mb-4">
         I am based in <span className="font-semibold">Valenzuela City, Metro Manila</span>.
       </p>

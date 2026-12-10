@@ -1,80 +1,91 @@
-# Interactive CV – Navi Rosca  
+# Interactive CV – Navi Rosca
 
-An interactive online CV built with **React + TypeScript + TailwindCSS**.  
-This project is designed to showcase my skills, experience, and projects in a modern, engaging way.  
+An interactive online CV built with **React + TypeScript + Tailwind CSS**.
 
----
-
-## Features  
-- **About Me Page** – Introduction, journey, and career highlights.  
--  **Tools & Technologies** – Interactive tech stack with hover effects.  
-- **Projects Showcase** – Highlight of selected projects with previews and links.  
--  **Contact Section** – Easy ways to reach me and download my CV.  
--  **Responsive Design** – Works seamlessly on desktop, tablet, and mobile.  
+Live site: https://navi-interactivecv.netlify.app/
 
 ---
 
-##  Preview  
-<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/35735db2-ffc8-4a38-ad95-868bf9026335" />
+## Features
+
+- **Home** – Name, current role and quick links to NetSuite and Projects.
+- **About** – Intro, experience timeline, education, vision, core values and hobbies.
+- **Tools & Technologies** – Skills grouped by category.
+- **NetSuite** – Certifications plus SuiteScript, customization, templating, tooling, integration and functional skills.
+- **Projects** – A featured project card followed by a grid of project cards with screenshots, tags and links.
+- **Location** – Interactive map (Leaflet + OpenStreetMap), loaded only when you open the page.
+- **Profile sidebar** – Photo, role, experience, certifications, social links and tech stack.
+- **Data-driven content** – All CV content lives in `src/data/`, so updating the CV means editing data files, not components.
+- **Responsive design** – Works on desktop, tablet and mobile.
 
 ---
 
-## Tech Stack  
-- **Frontend:** React, TypeScript, Tailwind CSS  
-- **Deployment:** Netlify  
+## Preview
+<img width="1920" height="924" alt="Screenshot of the Interactive CV" src="https://github.com/user-attachments/assets/35735db2-ffc8-4a38-ad95-868bf9026335" />
 
 ---
 
-## Project Structure  
+## Tech Stack
+- **Frontend:** React 19, TypeScript, Tailwind CSS 4, React Router 7, React Icons
+- **Map:** Leaflet, React Leaflet
+- **Build:** Vite 7
+- **Deployment:** Netlify
+
+---
+
+## Project Structure
 ```
 src/
- ├── assets/                     # Static files (images, icons, etc.)
- ├── Components/                 # Reusable UI components
- │   ├── Features/               # Feature-specific components
- │   │   ├── Overlay.tsx
- │   │   └── ...
- │   ├── Navigation.tsx          # Top navigation bar
- │   ├── PageError.tsx           # Error page component
- │   ├── ProfileSideBar.tsx      # Left profile sidebar
- │   └── Routes.tsx              # Centralized app routes
+ ├── assets/                      # Images and the logo
+ ├── Components/
+ │   ├── Navigation/              # Top navigation bar
+ │   ├── PageError/               # 404 page
+ │   ├── ProfileSideBar/          # Left profile sidebar
+ │   ├── Routes/                  # Router (lazy-loaded routes)
+ │   └── SkillGrid/               # Skill category cards (Tools & Tech, NetSuite)
  │
- ├── Pages/                      # Main pages of the app
- │   ├── About/                  # About page
- │   ├── Home/                   # Landing page
- │   ├── Projects/               # Projects showcase
- │   └── ToolsAndTech/           # Tools & technologies page
+ ├── data/                        # All CV content
+ │   ├── certifications.ts
+ │   ├── experience.ts            # Shared by the sidebar and About
+ │   ├── profile.ts               # Name, role, copy, education, links, tech stack
+ │   ├── projects.ts
+ │   └── skills.ts
  │
- ├── App.css                     # Global styles
- ├── App.tsx                     # App entry with layout & routes
- ├── index.css                   # Tailwind & base styles
- ├── main.tsx                    # React DOM render
- └── vite-env.d.ts               # Vite TypeScript types
-
+ ├── Pages/
+ │   ├── About/
+ │   ├── Home/
+ │   ├── Location/
+ │   ├── NetSuite/
+ │   ├── Projects/
+ │   └── ToolsAndTech/
+ │
+ ├── App.tsx                      # Layout: sidebar, navigation, page outlet
+ ├── index.css                    # Tailwind import, theme colours and fonts
+ ├── main.tsx                     # React entry point
+ └── vite-env.d.ts                # Vite TypeScript types
 ```
-Getting Started
+
+---
+
+## Getting Started
+
 1. Clone the repo
 ```
-git clone https://github.com/your-username/interactive-cv.git
-cd interactive-cv
+git clone https://github.com/Nines-kyu/Interactive-CV.git
+cd Interactive-CV
 ```
 2. Install dependencies
 ```
 npm install
 ```
-3. Run development server
+3. Run the development server
 ```
 npm run dev
 ```
-App runs at:
-👉 http://localhost:9999 (if using Vite)
+The app runs at http://localhost:9999
 
-4. Build for production
+4. Lint and build for production
 ```
+npm run lint
 npm run build
 ```
-
-Contact
-
-👤 Navi Rosca – Full-Stack Developer
-📧 icprosca@gmail.com
-
