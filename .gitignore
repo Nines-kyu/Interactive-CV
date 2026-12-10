@@ -24,3 +24,12 @@ tailwind.config.ts
 *.njsproj
 *.sln
 *.sw?
+
+# AI assistant files (never committed)
+CLAUDE.md
+AGENTS.md
+.claude/
+
+# Environment files and secrets
+.env
+.env.*
