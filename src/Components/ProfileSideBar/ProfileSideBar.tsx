@@ -1,27 +1,9 @@
 import photo from '../../assets/Navi_Rosca_formal.jpg';
-
-import {
-  FaReact,
-  FaNodeJs,
-  FaPython,
-  FaJava,
-  FaGithub, 
-  FaLinkedin,
-  FaDatabase
-} from 'react-icons/fa';
-import {
-  SiTypescript,
-  SiTailwindcss,
-  SiFlask,
-  SiPostgresql,
-  SiMysql,
-  SiFirebase,
-  SiRubyonrails,
-  SiSharp,
-  SiAngular,
-  SiJavascript,
-} from 'react-icons/si';
 import { MdEmail, MdLocationOn, MdWork, MdSchool } from 'react-icons/md';
+import { profile, education, socialLinks, techStack } from '../../data/profile';
+import { FaCertificate } from 'react-icons/fa';
+import { experience } from '../../data/experience';
+import { certifications } from '../../data/certifications';
 
 const ProfileSideBar: React.FC = () => {
   return (
@@ -29,24 +11,24 @@ const ProfileSideBar: React.FC = () => {
       <div className="w-32 h-32 sm:w-40 sm:h-40 relative rounded-full overflow-hidden border-4 border-myOrange shadow-lg shrink-0">
         <img
           src={photo}
-          alt=" "
+          alt={profile.name}
           className="absolute inset-0 w-full h-full object-cover scale-105 -translate-x-0"
         />
       </div>
 
       {/* Name & Title */}
-      <h2 className="mt-2 text-lg sm:text-xl font-bold text-softWhite">Navi Rosca</h2>
-      <p className="text-steelGray text-xs sm:text-sm">Full-Stack Developer</p>
+      <h2 className="mt-2 text-lg sm:text-xl font-bold text-softWhite">{profile.name}</h2>
+      <p className="text-steelGray text-xs sm:text-sm">{profile.title}</p>
 
       {/* Contact Info */}
       <div className="mt-3 text-xs sm:text-sm space-y-2 w-full text-left text-softWhite break-words">
         <div className="flex items-center gap-2">
-          <MdEmail className="text-vividOrange text-lg" />
-          <span>icprosca@gmail.com</span>
+          <MdEmail className="text-vividOrange text-lg" aria-hidden="true" />
+          <span>{profile.email}</span>
         </div>
         <div className="flex items-center gap-2">
-          <MdLocationOn className="text-warmAmber text-lg" />
-          <span>Philippines</span>
+          <MdLocationOn className="text-warmAmber text-lg" aria-hidden="true" />
+          <span>{profile.location}</span>
         </div>
       </div>
 
@@ -55,10 +37,10 @@ const ProfileSideBar: React.FC = () => {
       {/* Education */}
       <div className="w-full text-left text-xs sm:text-sm text-softWhite">
         <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray flex items-center gap-2 mb-1">
-          <MdSchool className="text-indigo-500" /> Education
+          <MdSchool className="text-indigo-500" aria-hidden="true" /> Education
         </h3>
-        <p className="pl-1">B.S. in Information Technology</p>
-        <p className="text-[10px] sm:text-xs pl-1 text-[#7A7A7A]">Graduated 2024</p>
+        <p className="pl-1">{education.degree}</p>
+        <p className="text-[10px] sm:text-xs pl-1 text-steelGray">Graduated {education.graduated}</p>
       </div>
 
       <hr className="my-3 w-full border-gray-700/40" />
@@ -66,13 +48,41 @@ const ProfileSideBar: React.FC = () => {
       {/* Experience */}
       <div className="w-full text-left text-xs sm:text-sm text-softWhite">
         <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray flex items-center gap-2 mb-1">
-          <MdWork className="text-yellow-500" /> Experience
+          <MdWork className="text-yellow-500" aria-hidden="true" /> Experience
         </h3>
-        <p className="pl-1">Technical Consultant, CloudTech ERP</p>
-        <p className="text-[10px] sm:text-xs pl-1 text-[#7A7A7A] mb-2">Nov 2025 – Present</p>
-        <p className="pl-1">IT Staff, Mendoza Tugano & Co, CPAS.</p>
-        <p className="text-[10px] sm:text-xs pl-1 text-[#7A7A7A]">June 2024 – Aug 2025</p>
+        {experience.map((job) => (
+          <div key={`${job.role}-${job.start}`} className="mb-2 last:mb-0">
+            <p className="pl-1">
+              {job.role}, {job.company}
+            </p>
+            <p className="text-[10px] sm:text-xs pl-1 text-steelGray">
+              {job.start} – {job.end}
+              {job.location && ` · ${job.location}`}
+            </p>
+          </div>
+        ))}
       </div>
+
+      {certifications.length > 0 && (
+        <>
+          <hr className="my-3 w-full border-gray-700/40" />
+
+          {/* Certifications */}
+          <div className="w-full text-left text-xs sm:text-sm text-softWhite">
+            <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray flex items-center gap-2 mb-1">
+              <FaCertificate className="text-myOrange" aria-hidden="true" /> Certifications
+            </h3>
+            <ul>
+              {certifications.map((cert) => (
+                <li key={cert.name} className="mb-2 last:mb-0">
+                  <p className="pl-1">{cert.name}</p>
+                  {cert.date && <p className="text-[10px] sm:text-xs pl-1 text-steelGray">{cert.date}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
 
       <hr className="my-3 w-full border-gray-700/40" />
 
@@ -80,12 +90,17 @@ const ProfileSideBar: React.FC = () => {
       <div className="w-full text-center text-xs sm:text-sm text-softWhite">
         <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray mb-3">Connect</h3>
         <div className="flex gap-4 justify-center text-lg sm:text-xl">
-          <a href="https://github.com/Nines-kyu" target="_blank" rel="noopener noreferrer">
-            <FaGithub className="text-softWhite hover:text-gray-400" />
-          </a>
-          <a href="https://www.linkedin.com/in/navi-rosca/" target="_blank" rel="noopener noreferrer">
-            <FaLinkedin className="text-softWhite hover:text-blue-600" />
-          </a>
+          {socialLinks.map(({ label, href, Icon, hoverClass }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${profile.name} on ${label} (opens in a new tab)`}
+            >
+              <Icon className={`text-softWhite ${hoverClass}`} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
 
@@ -94,23 +109,13 @@ const ProfileSideBar: React.FC = () => {
       {/* Tech Stack */}
       <div className="text-center">
         <h3 className="uppercase text-[10px] sm:text-xs tracking-wide font-semibold text-steelGray mb-3">Tech Stack</h3>
-        <div className="flex flex-wrap gap-3 justify-center text-2xl sm:text-3xl text-softWhite">
-          <FaReact className="text-blue-500" title="React" />
-          <SiAngular className="text-red-600" title="Angular" />
-          <SiTypescript className="text-blue-600" title="TypeScript" />
-          <SiJavascript className="text-yellow-400" title="JavaScript" />
-          <SiTailwindcss className="text-cyan-500" title="Tailwind CSS" />
-          <FaNodeJs className="text-green-600" title="Node.js" />
-          <FaPython className="text-yellow-500" title="Python" />
-          <SiFlask className="text-gray-400" title="Flask" />
-          <FaJava className="text-red-500" title="Java" />
-          <SiSharp className="text-purple-600" title="C#" />
-          <SiRubyonrails className="text-red-700" title="Ruby on Rails" />
-          <SiPostgresql className="text-blue-500" title="PostgreSQL" />
-          <SiMysql className="text-blue-400" title="MySQL" />
-          <SiFirebase className="text-yellow-500" title="Firebase" />
-          <FaDatabase className="text-red-500" title="MS SQL Server" />
-        </div>
+        <ul className="flex flex-wrap gap-3 justify-center text-2xl sm:text-3xl text-softWhite" aria-label="Tech stack">
+          {techStack.map(({ label, Icon, colorClass }) => (
+            <li key={label}>
+              <Icon className={colorClass} role="img" aria-label={label} title={label} />
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

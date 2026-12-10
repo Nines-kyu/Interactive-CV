@@ -1,13 +1,21 @@
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-// Fix default marker icon issue in Leaflet + React
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+// Bundlers break Leaflet's default icon path detection, so give the marker
+// the bundled images explicitly (same sizes as Leaflet's default icon).
+const defaultMarker = L.icon({
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  tooltipAnchor: [16, -28],
+  shadowSize: [41, 41],
 });
 
 const Location: React.FC = () => {
@@ -26,14 +34,14 @@ const Location: React.FC = () => {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
-          <Marker position={valenzuelaCoords}>
+          <Marker position={valenzuelaCoords} icon={defaultMarker}>
             <Popup>
-              Valenzuela City, Metro Manila <br /> 📍 My home city.
+              Valenzuela City, Metro Manila <br /> <span aria-hidden="true">📍</span> My home city.
             </Popup>
           </Marker>
         </MapContainer>
       </div>
-      <h2 className="text-2xl font-bold mt-4 mb-4 text-softWhite">📍 My Location</h2>
+      <h2 className="text-2xl font-bold mt-4 mb-4 text-softWhite"><span aria-hidden="true">📍</span> My Location</h2>
       <p className="text-steelGray mb-4">
         I am based in <span className="font-semibold">Valenzuela City, Metro Manila</span>.
       </p>

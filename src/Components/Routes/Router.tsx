@@ -1,12 +1,16 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import App from "../../App";
-import Home from "../../Pages/Home/Home";
-import About from "../../Pages/About/About";
-import TechAndTools from "../../Pages/ToolsAndTech/ToolsAndTech";
-import NetSuite from "../../Pages/NetSuite/NetSuite";
-import Projects from "../../Pages/Projects/Projects";
-import Location from "../../Pages/Location/Location";
-import PageError from "../PageError/PageError";
+
+// Each page is its own chunk, so a visitor only downloads the pages they open.
+// Leaflet and its CSS ship with the Location chunk only.
+const Home = lazy(() => import("../../Pages/Home/Home"));
+const About = lazy(() => import("../../Pages/About/About"));
+const TechAndTools = lazy(() => import("../../Pages/ToolsAndTech/ToolsAndTech"));
+const NetSuite = lazy(() => import("../../Pages/NetSuite/NetSuite"));
+const Projects = lazy(() => import("../../Pages/Projects/Projects"));
+const Location = lazy(() => import("../../Pages/Location/Location"));
+const PageError = lazy(() => import("../PageError/PageError"));
 
 export const router = createBrowserRouter([
     {
