@@ -1,4 +1,4 @@
-import 'leaflet/dist/leaflet.css';
+import { Suspense } from 'react';
 import './App.css'
 import { Outlet } from 'react-router-dom';
 import ProfileSideBar from './Components/ProfileSideBar/ProfileSideBar';
@@ -16,7 +16,9 @@ function App() {
         <div className="flex-1 flex flex-col overflow-hidden min-h-0">
           <Navigation />
           <main className="flex-1 overflow-y-auto">
-            <Outlet />
+            <Suspense fallback={<p className="p-6 text-steelGray" role="status">Loading…</p>}>
+              <Outlet />
+            </Suspense>
           </main>
         </div>
       </div>

@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+/* Only the Poppins weights the site uses: 400 (normal), 600 (semibold), 700 (bold), 800 (extrabold). */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-poppins: "Poppins", "serif";
-  --font-retro: "Press Start 2P", system-ui;
-  --font-roboto: "Roboto", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
   --color-midnightblue: #1E1E2E;
   --color-deepSeaBlack: #0D0D0D; /*(main background, hero sections)*/
   --color-midGray: #1C1C1C; /*(secondary background, cards, navbars)*/
