@@ -1,5 +1,6 @@
 import interactiveCV from '../assets/interactiveCV.png';
 import ninesRecords from '../assets/ninesRecords.png';
+import nivoraMain from '../assets/projects/nivora-main.webp';
 import type { IconType } from 'react-icons';
 import { FaKey, FaCloudDownloadAlt, FaFileArchive, FaPuzzlePiece, FaSyncAlt } from 'react-icons/fa';
 
@@ -14,6 +15,11 @@ export interface Project {
   description: string;
   /** Optional screenshot. A placeholder icon shows when empty. */
   image?: string;
+  /** Alt text for the screenshot. Defaults to "<title> screenshot". */
+  imageAlt?: string;
+  /** Intrinsic size of the screenshot, so the browser can reserve space for it. */
+  imageWidth?: number;
+  imageHeight?: number;
   liveUrl?: string;
   githubUrl?: string;
   /** Public releases / download page. Rendered as "Download / Releases", never as source code. */
@@ -29,6 +35,10 @@ export const projects: Project[] = [
     title: 'Nivora',
     description: 'A Windows download manager with browser integration.',
     releasesUrl: 'https://github.com/Nines-kyu/nivora-releases',
+    image: nivoraMain,
+    imageAlt: 'Nivora main window showing the download list',
+    imageWidth: 1180,
+    imageHeight: 400,
     featured: true,
     tags: ['Python 3.13', 'PySide6', 'asyncio', 'httpx', 'SQLite', 'Nuitka', 'Inno Setup'],
     features: [

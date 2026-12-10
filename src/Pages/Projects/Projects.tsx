@@ -9,7 +9,11 @@ const ProjectImage: React.FC<{ project: Project; className?: string }> = ({ proj
     className={`bg-[#1C1C1C] flex items-center justify-center overflow-hidden shrink-0 ${className}`}
   >
     {project.image ? (
-      <img src={project.image} alt={`${project.title} screenshot`} className="w-full h-full object-cover" />
+      <img
+        src={project.image}
+        alt={project.imageAlt ?? `${project.title} screenshot`}
+        className="w-full h-full object-cover"
+      />
     ) : (
       <FaCode className="text-5xl text-steelGray" aria-hidden="true" />
     )}
@@ -54,8 +58,20 @@ const cardClass =
   'bg-midGray border border-gray-700 rounded-2xl overflow-hidden shadow-lg flex hover:border-myOrange transition-colors duration-300';
 
 const FeaturedCard: React.FC<{ project: Project }> = ({ project }) => (
-  <article className={`${cardClass} flex-col lg:flex-row sm:col-span-2 lg:col-span-3`}>
-    <ProjectImage project={project} className="w-full lg:w-1/3 aspect-video lg:aspect-auto" />
+  <article className={`${cardClass} flex-col ${project.image ? '' : 'lg:flex-row'} sm:col-span-2 lg:col-span-3`}>
+    {project.image ? (
+      // Wide app screenshot: show it whole, full width, at its natural aspect ratio.
+      <img
+        src={project.image}
+        alt={project.imageAlt ?? `${project.title} screenshot`}
+        width={project.imageWidth}
+        height={project.imageHeight}
+        decoding="async"
+        className="w-full h-auto block bg-[#0D0D0D] border-b border-gray-700"
+      />
+    ) : (
+      <ProjectImage project={project} className="w-full lg:w-1/3 aspect-video lg:aspect-auto" />
+    )}
     <div className="p-5 sm:p-6 flex flex-col flex-1">
       <p className="text-[10px] uppercase tracking-widest text-myOrange font-semibold mb-1">Featured</p>
       <h3 className="text-2xl font-semibold text-warmAmber mb-2">{project.title}</h3>
